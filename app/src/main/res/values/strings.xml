@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Mi lista de planes</string>
+
+    <string name="subtitulo">Organiza tus próximos planes</string>
+    <string name="imagen_planes">Ilustración de un calendario de planes</string>
+    <string name="mostrar_ayuda">Mostrar ayuda</string>
+    <string name="ocultar_ayuda">Ocultar ayuda</string>
+    <string name="ayuda">Añade planes y marca los que hayas realizado.</string>
+    <string name="nuevo">Nuevo plan</string>
+    <string name="volver">Volver</string>
+    <string name="detalle">Detalle del plan</string>
+    <string name="pendiente">Pendiente</string>
+    <string name="realizado">Realizado</string>
+    <string name="marcar">Marcar como realizado</string>
+    <string name="desmarcar">Marcar como pendiente</string>
+    <string name="vacio">No hay planes todavía</string>
+    <string name="no_disponible">El plan ya no está disponible</string>
+    <string name="titulo">Título</string>
+    <string name="descripcion">Descripción</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="error_titulo">El título debe tener entre 3 y 50 caracteres.</string>
+    <string name="error_descripcion">Escribe una descripción.</string>
+    <string name="solo_pendientes">Solo pendientes</string>
+    <string name="confirmar">Confirmar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="confirmar_eliminar">¿Quieres eliminar este plan?</string>
+</resources>
