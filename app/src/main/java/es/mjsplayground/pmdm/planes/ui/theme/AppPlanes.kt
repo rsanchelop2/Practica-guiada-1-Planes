@@ -31,12 +31,20 @@ fun AppPlanes() {
                     onAbrir = { id -> navController.navigate(Detalle(id)) })
             }
             composable<Nuevo> {
-                Column(Modifier.padding(16.dp)) {
-                    Text(stringResource(R.string.nuevo))
-                    Button(onClick = { navController.popBackStack() }) {
-                        Text(stringResource(R.string.volver))
-                    }
-                }
+                var formulario by remember { mutableStateOf(FormularioUiState()) }
+                NuevoPantalla(estado = formulario,
+                    onTitulo = { formulario = formulario.copy(titulo = it) },
+                    onDescripcion = { formulario = formulario.copy(descripcion = it) },
+                    onGuardar = {
+                        formulario = formulario.copy(intentoGuardar = true)
+                        if (formulario.valido) {
+                            val id = (planes.maxOfOrNull { it.id } ?: 0L) + 1L
+                            planes = planes + Plan(id, formulario.titulo.trim(),
+                                formulario.descripcion.trim())
+                            navController.popBackStack()
+                        }
+                    },
+                    onCancelar = { navController.popBackStack() })
             }
             composable<Detalle> { entrada ->
                 val id = entrada.toRoute<Detalle>().id
