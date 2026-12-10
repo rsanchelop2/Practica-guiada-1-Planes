@@ -1,105 +1,56 @@
 package es.mjsplayground.pmdm.planes.ui.theme
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import es.mjsplayground.pmdm.planes.R
 import es.mjsplayground.pmdm.planes.model.Plan
+import es.mjsplayground.pmdm.planes.model.planesIniciales
 
 @Composable
-fun TarjetaPlan(
-    plan: Plan,
-    onClick: (Long) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Card(
-        onClick = { onClick(plan.id) },
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text(
-                    text = plan.titulo,
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Text(
-                    text = plan.descripcion,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+fun TarjetaPlan(plan: Plan, onAbrir: (Long) -> Unit) {
+    Card(onClick = { onAbrir(plan.id) },
+        modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(plan.titulo, style = MaterialTheme.typography.titleMedium)
+                Text(plan.descripcion, maxLines = 2)
             }
-
-            Text(
-                text = if (plan.realizado) {
-                    stringResource(R.string.realizado)
-                } else {
-                    stringResource(R.string.pendiente)
-                },
-                style = MaterialTheme.typography.labelMedium,
-                color = if (plan.realizado) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.outline
-                }
-            )
+            Text(stringResource(if (plan.realizado) R.string.realizado
+            else R.string.pendiente))
         }
     }
 }
 
 @Composable
-fun InicioPantalla(
-    planes: List<Plan>,
-    onPlanClick: (Long) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize()
-    ) {
-        items(planes, key = { plan -> plan.id }) { plan ->
-            TarjetaPlan(
-                plan = plan,
-                onClick = onPlanClick
-            )
+fun InicioPantalla(planes: List<Plan>, onNuevo: () -> Unit,
+                   onAbrir: (Long) -> Unit, modifier: Modifier = Modifier) {
+    LazyColumn(modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { Cabecera() }
+        item { Ayuda() }
+        item {
+            Button(onClick = onNuevo, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.nuevo))
+            }
+        }
+        if (planes.isEmpty()) item { Text(stringResource(R.string.vacio)) }
+        items(planes, key = { it.id }) { plan ->
+            TarjetaPlan(plan, onAbrir)
         }
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-private fun InicioPantallaPreview() {
-    val planesDePrueba = listOf(
-        Plan(1L, "Viaje a la montaña", "Hacer senderismo y picnic", false),
-        Plan(2L, "Cena de cumpleaños", "Reservar mesa en el restaurante", true)
-    )
-
-    MaterialTheme {
-        InicioPantalla(
-            planes = planesDePrueba,
-            onPlanClick = { id -> println("Plan pulsado con ID: $id") }
-        )
-    }
+private fun InicioPreview() {
+    TemaPlanes { InicioPantalla(planesIniciales(), {}, {}) }
 }
